@@ -171,22 +171,44 @@ body{font-family:'Inter',sans-serif}[data-single-merge-doc="2"] .thumb{width:52p
 #dev-single-merge-nav{transition:transform .2s,opacity .2s;}
 [data-single-merge-doc]{display:none !important;min-height:100vh;}
 [data-single-merge-doc].dsm-active{display:block !important;}
+
+/* JPG to PDF (inside PDF to JPG module) */
+[data-single-merge-doc="1"] .j2p-mode{display:flex;gap:4px;background:#1b2a40;border:1px solid #334155;border-radius:14px;padding:4px;margin:0 0 18px}
+[data-single-merge-doc="1"] .j2p-mode button{flex:1;background:transparent;color:#aabbd0;padding:13px 8px;border-radius:10px;font-size:15px}
+[data-single-merge-doc="1"] .j2p-mode button:hover{background:#233954}
+[data-single-merge-doc="1"] .j2p-mode button.active{background:#2563eb;color:#fff;box-shadow:0 4px 14px #2563eb55}
+[data-single-merge-doc="1"] .j2p-mode button.active:hover{background:#1d4ed8}
+[data-single-merge-doc="1"] select{width:100%;margin-top:8px;padding:11px;border-radius:8px;border:1px solid #334155;background:#101827;color:#fff;font-weight:700;font-size:14px}
+[data-single-merge-doc="1"] .upload small{color:#aabbd0;line-height:1.6}
+[data-single-merge-doc="1"] .j2p-card{position:relative;cursor:grab}
+[data-single-merge-doc="1"] .j2p-card.dragging{opacity:.4}
+[data-single-merge-doc="1"] .j2p-card.drop-target{outline:3px solid #22c55e;outline-offset:2px}
+[data-single-merge-doc="1"] .j2p-card img{height:170px;object-fit:contain}
+[data-single-merge-doc="1"] .j2p-order{position:absolute;top:8px;left:8px;z-index:2;background:#2563eb;color:#fff;font-weight:800;font-size:13px;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:999px;padding:0 7px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+[data-single-merge-doc="1"] .j2p-name{margin:10px 0 4px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-single-merge-doc="1"] .j2p-meta{color:#aabbd0;font-size:12px;margin:0 0 10px}
+[data-single-merge-doc="1"] .j2p-controls{display:flex;gap:6px}
+[data-single-merge-doc="1"] .j2p-controls button{flex:1;padding:9px 4px;font-size:14px}
+[data-single-merge-doc="1"] .j2p-controls button.j2p-del{background:#7f1d1d}
+[data-single-merge-doc="1"] .j2p-controls button.j2p-del:hover{background:#991b1b}
+[data-single-merge-doc="1"] #j2pPreview{width:100%;height:520px;border:1px solid #334155;border-radius:12px;background:#fff}
+[data-single-merge-doc="1"] .j2p-empty{color:#aabbd0;text-align:center;padding:26px 12px;border:1px dashed #334155;border-radius:12px;font-size:14px}
 </style>
 </head>
 <body>
 <button type="button" id="dsm-toggle" aria-expanded="true" aria-label="Menu" aria-controls="dev-single-merge-nav"><span class="dsm-lines"><i></i><i></i><i></i></span></button>
 
 <div id="dev-single-merge-app">
-<nav id="dev-single-merge-nav" aria-label="Merged Modules"><div class="dsm-brand"><small>ஒரு tool-அ தேர்ந்தெடு</small></div><button type="button" class="dsm-tab active" data-dsm-target="1">Ultra HD PDF to JPG Converter</button><button type="button" class="dsm-tab" data-dsm-target="2">PDF Merge - View + Drag Arrange</button><button type="button" class="dsm-tab" data-dsm-target="3">AI PDF &amp; Image தமிழ் Unicode பிரித்தெடுப்பான்</button></nav>
+<nav id="dev-single-merge-nav" aria-label="Merged Modules"><div class="dsm-brand"><small>ஒரு tool-அ தேர்ந்தெடு</small></div><button type="button" class="dsm-tab active" data-dsm-target="1">Ultra HD PDF ⇄ JPG Converter</button><button type="button" class="dsm-tab" data-dsm-target="2">PDF Merge - View + Drag Arrange</button><button type="button" class="dsm-tab" data-dsm-target="3">AI PDF &amp; Image தமிழ் Unicode பிரித்தெடுப்பான்</button></nav>
 <main id="dev-single-merge-main">
-<div id="dsm-home" style="display:none"><h1>Ellam tools-um inga</h1><p>Oru card-a click panna antha tool open aagum.</p><div class="dsm-home-grid"><button type="button" class="dsm-home-card" data-dsm-home-target="1"><b>Ultra HD PDF to JPG Converter</b><span>Thirakka click pannunga</span></button><button type="button" class="dsm-home-card" data-dsm-home-target="2"><b>PDF Merge - View + Drag Arrange</b><span>Thirakka click pannunga</span></button><button type="button" class="dsm-home-card" data-dsm-home-target="3"><b>AI PDF &amp; Image தமிழ் Unicode பிரித்தெடுப்பான்</b><span>Thirakka click pannunga</span></button></div></div><div id="dsm-empty" style="display:none"><h2>Oru tool-a thernthedu</h2><p>Pakathula irukura 3 koodu button-a click panni list-a paakalam.</p></div><section data-single-merge-doc="1" class="dsm-active">
+<div id="dsm-home" style="display:none"><h1>Ellam tools-um inga</h1><p>Oru card-a click panna antha tool open aagum.</p><div class="dsm-home-grid"><button type="button" class="dsm-home-card" data-dsm-home-target="1"><b>Ultra HD PDF ⇄ JPG Converter</b><span>Thirakka click pannunga</span></button><button type="button" class="dsm-home-card" data-dsm-home-target="2"><b>PDF Merge - View + Drag Arrange</b><span>Thirakka click pannunga</span></button><button type="button" class="dsm-home-card" data-dsm-home-target="3"><b>AI PDF &amp; Image தமிழ் Unicode பிரித்தெடுப்பான்</b><span>Thirakka click pannunga</span></button></div></div><div id="dsm-empty" style="display:none"><h2>Oru tool-a thernthedu</h2><p>Pakathula irukura 3 koodu button-a click panni list-a paakalam.</p></div><section data-single-merge-doc="1" class="dsm-active">
 
 
 
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultra HD PDF to JPG Converter</title>
+<title>Ultra HD PDF ⇄ JPG Converter</title>
 
 
 
@@ -196,11 +218,18 @@ body{font-family:'Inter',sans-serif}[data-single-merge-doc="2"] .thumb{width:52p
 
 
 <header>
- <h2>Ultra HD PDF to JPG</h2>
- <p>800 DPI • JPG Quality 100% • High Resolution</p>
+ <h2 id="p2jTitle">Ultra HD PDF to JPG</h2>
+ <p id="p2jSub">800 DPI • JPG Quality 100% • High Resolution</p>
 </header>
 
 <div class="container">
+
+  <div class="j2p-mode" role="group" aria-label="Converter mode">
+   <button type="button" id="modeP2jBtn" class="active" aria-pressed="true">📄 PDF → JPG</button>
+   <button type="button" id="modeJ2pBtn" aria-pressed="false">🖼️ JPG → PDF</button>
+  </div>
+
+  <div id="p2jPanel">
 
  <div class="upload" id="dropArea">
   <div style="font-size:45px">📄</div>
@@ -236,6 +265,86 @@ body{font-family:'Inter',sans-serif}[data-single-merge-doc="2"] .thumb{width:52p
 
  <h3>Converted Pages</h3>
  <div class="pages" id="pages"></div>
+
+  </div><!-- /p2jPanel -->
+
+  <div id="j2pPanel" style="display:none">
+
+   <div class="upload" id="j2pDrop">
+    <div style="font-size:45px">🖼️</div>
+    <h3>JPG Upload செய்யவும்</h3>
+    <p>இங்கே JPG File-களை Drag &amp; Drop செய்யவும்<br>
+    <small>ஒரு JPG = ஒரு Page • Select செய்யும் வரிசையிலேயே PDF வரும்<br>PNG / WEBP-யும் வேலை செய்யும்</small></p>
+    <button type="button" id="j2pChooseBtn">Choose JPG</button>
+    <input type="file" id="j2pFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+    <p id="j2pFileName"></p>
+   </div>
+
+   <div class="settings">
+    <div class="setting"><strong>Page Size</strong>
+     <select id="j2pPageSize">
+      <option value="a4" selected>A4</option>
+      <option value="a5">A5</option>
+      <option value="letter">Letter</option>
+      <option value="original">Image Size அப்படியே</option>
+     </select>
+    </div>
+    <div class="setting"><strong>Orientation</strong>
+     <select id="j2pOrientation">
+      <option value="auto" selected>Auto (படத்துக்கு ஏற்ப)</option>
+      <option value="portrait">Portrait ↕</option>
+      <option value="landscape">Landscape ↔</option>
+     </select>
+    </div>
+    <div class="setting"><strong>Margin</strong>
+     <select id="j2pMargin">
+      <option value="0" selected>Margin இல்லை</option>
+      <option value="18">சிறிய Margin</option>
+      <option value="36">பெரிய Margin</option>
+     </select>
+    </div>
+    <div class="setting"><strong>படம் பக்கத்தில்</strong>
+     <select id="j2pFit">
+      <option value="fit" selected>முழு படமும் தெரியும் (Fit)</option>
+      <option value="fill">பக்கம் முழுவதும் நிரப்பு (Fill)</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="info">
+    <div>Images<strong id="j2pCount">0</strong></div>
+    <div>PDF Pages<strong id="j2pPageCount">0</strong></div>
+   </div>
+
+   <button type="button" id="j2pConvertBtn" style="width:100%;padding:16px" disabled>
+    JPG → PDF ஆக மாற்றி Download செய்
+   </button>
+
+   <div class="progress"><div class="bar" id="j2pBar"></div></div>
+   <div class="status" id="j2pStatus">JPG தேர்வு செய்யவும்.</div>
+
+   <div class="actions">
+    <button type="button" id="j2pAddBtn">+ இன்னும் JPG Add செய்</button>
+    <button type="button" id="j2pClearBtn">Clear All</button>
+   </div>
+
+   <h3>Selected Images</h3>
+   <p class="status">வரிசை மாற்ற: Desktop-ல் Drag செய்யவும், Mobile-ல் ◀ ▶ button பயன்படுத்தவும். தேவையில்லாததை ✕ கொடுத்து நீக்கலாம்.</p>
+   <div class="j2p-empty" id="j2pEmpty">இன்னும் JPG select செய்யவில்லை.</div>
+   <div class="pages" id="j2pPages"></div>
+
+   <div id="j2pPreviewWrap" style="display:none;margin-top:22px">
+    <h3>✅ PDF Preview</h3>
+    <iframe id="j2pPreview" title="JPG to PDF Preview"></iframe>
+    <div class="actions">
+     <button type="button" id="j2pDownloadBtn">⬇ PDF Download செய்</button>
+    </div>
+    <p class="status">Preview தெரியவில்லை என்றாலும் பரவாயில்லை, மேலே உள்ள Download button வேலை செய்யும்.</p>
+   </div>
+
+   <div class="note">JPG-யின் original quality அப்படியே PDF-க்குள் போகும், திரும்ப compress ஆகாது. Phone photo சாய்ந்து (rotate ஆகி) இருந்தால் அதுவும் தானாக சரியாகும்.</div>
+
+  </div><!-- /j2pPanel -->
 
 </div>
 
@@ -590,7 +699,6 @@ body{font-family:'Inter',sans-serif}[data-single-merge-doc="2"] .thumb{width:52p
 </section>
 </main>
 </div>
-<script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -2367,5 +2475,363 @@ if(typeof window.onload==="function"&&window.onload!==__dsmPrevOnload){var __dsm
 })();
 
 </script>
+
+<script>
+/* ===== JPG to PDF : inside the PDF to JPG module (module 1) ===== */
+(function(){
+"use strict";
+var scope=document.querySelector('[data-single-merge-doc="1"]');
+if(!scope) return;
+function $(id){ return scope.querySelector('#'+id); }
+
+var modeP2jBtn=$('modeP2jBtn'), modeJ2pBtn=$('modeJ2pBtn');
+var p2jPanel=$('p2jPanel'), j2pPanel=$('j2pPanel');
+var titleEl=$('p2jTitle'), subEl=$('p2jSub');
+
+function setMode(mode){
+  var isJ2p=(mode==='j2p');
+  p2jPanel.style.display=isJ2p?'none':'';
+  j2pPanel.style.display=isJ2p?'':'none';
+  modeP2jBtn.classList.toggle('active',!isJ2p);
+  modeJ2pBtn.classList.toggle('active',isJ2p);
+  modeP2jBtn.setAttribute('aria-pressed',String(!isJ2p));
+  modeJ2pBtn.setAttribute('aria-pressed',String(isJ2p));
+  if(titleEl) titleEl.textContent=isJ2p?'JPG to PDF':'Ultra HD PDF to JPG';
+  if(subEl) subEl.textContent=isJ2p?'ஒரு JPG = ஒரு Page • Original Quality':'800 DPI • JPG Quality 100% • High Resolution';
+  try{ localStorage.setItem('dsm-pdf-jpg-mode',mode); }catch(e){}
+}
+modeP2jBtn.addEventListener('click',function(){ setMode('p2j'); });
+modeJ2pBtn.addEventListener('click',function(){ setMode('j2p'); });
+try{ if(localStorage.getItem('dsm-pdf-jpg-mode')==='j2p') setMode('j2p'); }catch(e){}
+
+var drop=$('j2pDrop'), fileInput=$('j2pFile'), chooseBtn=$('j2pChooseBtn');
+var addBtn=$('j2pAddBtn'), clearBtn=$('j2pClearBtn'), convertBtn=$('j2pConvertBtn');
+var pagesBox=$('j2pPages'), emptyBox=$('j2pEmpty'), statusEl=$('j2pStatus'), barEl=$('j2pBar');
+var countEl=$('j2pCount'), pageCountEl=$('j2pPageCount'), fileNameEl=$('j2pFileName');
+var previewWrap=$('j2pPreviewWrap'), previewEl=$('j2pPreview'), downloadBtn=$('j2pDownloadBtn');
+var selSize=$('j2pPageSize'), selOrient=$('j2pOrientation'), selMargin=$('j2pMargin'), selFit=$('j2pFit');
+
+var items=[];
+var nextId=1;
+var busy=false;
+var pdfUrl=null;
+
+function setStatus(msg){ statusEl.textContent=msg; }
+function fmtSize(bytes){
+  if(bytes>=1024*1024) return (bytes/1024/1024).toFixed(2)+' MB';
+  return Math.max(1,Math.round(bytes/1024))+' KB';
+}
+function invalidatePreview(){
+  if(pdfUrl){ URL.revokeObjectURL(pdfUrl); pdfUrl=null; }
+  previewWrap.style.display='none';
+  previewEl.removeAttribute('src');
+  barEl.style.width='0%';
+}
+function setBusy(v){
+  busy=v;
+  [chooseBtn,addBtn,clearBtn,selSize,selOrient,selMargin,selFit].forEach(function(el){ el.disabled=v; });
+  convertBtn.disabled=v||!items.length;
+}
+
+function render(){
+  pagesBox.innerHTML='';
+  emptyBox.style.display=items.length?'none':'';
+  countEl.textContent=items.length;
+  pageCountEl.textContent=items.length;
+  convertBtn.disabled=busy||!items.length;
+  fileNameEl.textContent=items.length?(items.length+' image(s) select ஆகியுள்ளது'):'';
+
+  items.forEach(function(item,idx){
+    var card=document.createElement('div');
+    card.className='card j2p-card';
+    card.draggable=true;
+    card.dataset.id=item.id;
+
+    var badge=document.createElement('div');
+    badge.className='j2p-order';
+    badge.textContent=idx+1;
+
+    var img=document.createElement('img');
+    img.src=item.url;
+    img.alt=item.file.name;
+    img.draggable=false;
+
+    var name=document.createElement('p');
+    name.className='j2p-name';
+    name.textContent=item.file.name;
+    name.title=item.file.name;
+
+    var meta=document.createElement('p');
+    meta.className='j2p-meta';
+    meta.textContent=(item.w&&item.h?(item.w+' × '+item.h+' px | '):'')+fmtSize(item.file.size);
+
+    var controls=document.createElement('div');
+    controls.className='j2p-controls';
+
+    var left=document.createElement('button');
+    left.type='button'; left.textContent='◀'; left.title='முன்னாடி நகர்த்து';
+    left.disabled=busy||idx===0;
+    left.addEventListener('click',function(){ move(idx,-1); });
+
+    var del=document.createElement('button');
+    del.type='button'; del.textContent='✕'; del.title='இதை நீக்கு';
+    del.className='j2p-del'; del.disabled=busy;
+    del.addEventListener('click',function(){ removeAt(idx); });
+
+    var right=document.createElement('button');
+    right.type='button'; right.textContent='▶'; right.title='பின்னாடி நகர்த்து';
+    right.disabled=busy||idx===items.length-1;
+    right.addEventListener('click',function(){ move(idx,1); });
+
+    controls.append(left,del,right);
+    card.append(badge,img,name,meta,controls);
+
+    card.addEventListener('dragstart',function(e){
+      card.classList.add('dragging');
+      try{ e.dataTransfer.setData('text/plain',String(item.id)); e.dataTransfer.effectAllowed='move'; }catch(err){}
+    });
+    card.addEventListener('dragend',function(){ card.classList.remove('dragging'); });
+    card.addEventListener('dragover',function(e){ e.preventDefault(); card.classList.add('drop-target'); });
+    card.addEventListener('dragleave',function(){ card.classList.remove('drop-target'); });
+    card.addEventListener('drop',function(e){
+      e.preventDefault();
+      card.classList.remove('drop-target');
+      var dragId=null;
+      try{ dragId=e.dataTransfer.getData('text/plain'); }catch(err){}
+      var from=items.findIndex(function(x){ return String(x.id)===String(dragId); });
+      if(from<0||from===idx) return;
+      var moved=items.splice(from,1)[0];
+      items.splice(idx,0,moved);
+      invalidatePreview();
+      render();
+      setStatus('வரிசை மாற்றப்பட்டது. இப்போது Convert செய்யலாம்.');
+    });
+
+    pagesBox.appendChild(card);
+  });
+}
+function move(idx,dir){
+  var to=idx+dir;
+  if(busy||to<0||to>=items.length) return;
+  var tmp=items[idx]; items[idx]=items[to]; items[to]=tmp;
+  invalidatePreview(); render();
+}
+function removeAt(idx){
+  if(busy) return;
+  var removed=items.splice(idx,1)[0];
+  if(removed) URL.revokeObjectURL(removed.url);
+  invalidatePreview(); render();
+  setStatus(items.length?('நீக்கப்பட்டது. மீதம் '+items.length+' image(s).'):'JPG தேர்வு செய்யவும்.');
+}
+
+function loadDims(url){
+  return new Promise(function(resolve){
+    var im=new Image();
+    im.onload=function(){ resolve({w:im.naturalWidth,h:im.naturalHeight}); };
+    im.onerror=function(){ resolve({w:0,h:0}); };
+    im.src=url;
+  });
+}
+function isImageFile(f){
+  return /^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);
+}
+async function addFiles(fileList){
+  if(busy) return;
+  var files=Array.from(fileList||[]);
+  var valid=files.filter(isImageFile);
+  if(!valid.length){
+    if(files.length) alert('JPG / PNG / WEBP File மட்டும் தேர்வு செய்யவும்.');
+    return;
+  }
+  invalidatePreview();
+  for(var i=0;i<valid.length;i++){
+    var url=URL.createObjectURL(valid[i]);
+    var dims=await loadDims(url);
+    if(!dims.w){ URL.revokeObjectURL(url); continue; }
+    items.push({id:nextId++,file:valid[i],url:url,w:dims.w,h:dims.h});
+  }
+  render();
+  setStatus(items.length+' image(s) Ready. வரிசை சரியாக இருந்தால் Convert செய்யவும்.');
+}
+
+chooseBtn.addEventListener('click',function(){ fileInput.click(); });
+addBtn.addEventListener('click',function(){ fileInput.click(); });
+drop.addEventListener('click',function(e){
+  if(e.target.closest('button,input')) return;
+  fileInput.click();
+});
+fileInput.addEventListener('change',function(e){
+  addFiles(e.target.files);
+  e.target.value='';
+});
+drop.addEventListener('dragover',function(e){ e.preventDefault(); drop.style.borderColor='#22c55e'; });
+drop.addEventListener('dragleave',function(){ drop.style.borderColor='#4b91e8'; });
+drop.addEventListener('drop',function(e){
+  e.preventDefault();
+  drop.style.borderColor='#4b91e8';
+  addFiles(e.dataTransfer.files);
+});
+
+[selSize,selOrient,selMargin,selFit].forEach(function(sel){
+  sel.addEventListener('change',function(){
+    if(pdfUrl){ invalidatePreview(); setStatus('Settings மாறிவிட்டது. திரும்ப Convert செய்யவும்.'); }
+  });
+});
+
+clearBtn.addEventListener('click',function(){
+  if(busy) return;
+  items.forEach(function(it){ URL.revokeObjectURL(it.url); });
+  items=[];
+  invalidatePreview();
+  render();
+  setStatus('JPG தேர்வு செய்யவும்.');
+});
+
+async function exifOrientation(file){
+  if(!/jpe?g/i.test(file.type+' '+file.name)) return 1;
+  try{
+    var buf=await file.slice(0,131072).arrayBuffer();
+    var v=new DataView(buf);
+    if(v.byteLength<4||v.getUint16(0)!==0xFFD8) return 1;
+    var offset=2;
+    while(offset+4<=v.byteLength){
+      var marker=v.getUint16(offset); offset+=2;
+      if(marker===0xFFE1){
+        if(offset+8>v.byteLength||v.getUint32(offset+2)!==0x45786966) return 1;
+        var tiff=offset+8;
+        var little=v.getUint16(tiff)===0x4949;
+        var g16=function(o){ return v.getUint16(o,little); };
+        var g32=function(o){ return v.getUint32(o,little); };
+        var ifd=tiff+g32(tiff+4);
+        var entries=g16(ifd);
+        for(var i=0;i<entries;i++){
+          var e=ifd+2+i*12;
+          if(e+12<=v.byteLength&&g16(e)===0x0112) return g16(e+8)||1;
+        }
+        return 1;
+      }
+      if((marker&0xFF00)!==0xFF00||marker===0xFFDA) break;
+      offset+=v.getUint16(offset);
+    }
+  }catch(err){}
+  return 1;
+}
+async function canvasJpegBytes(file){
+  var bmp=null, url=null, w=0, h=0, source=null;
+  if(window.createImageBitmap){
+    try{ bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); }
+    catch(e){ try{ bmp=await createImageBitmap(file); }catch(e2){ bmp=null; } }
+  }
+  if(bmp){ source=bmp; w=bmp.width; h=bmp.height; }
+  else{
+    url=URL.createObjectURL(file);
+    var im=await new Promise(function(res,rej){
+      var i=new Image(); i.onload=function(){res(i);}; i.onerror=rej; i.src=url;
+    });
+    source=im; w=im.naturalWidth; h=im.naturalHeight;
+  }
+  var canvas=document.createElement('canvas');
+  canvas.width=w; canvas.height=h;
+  var ctx=canvas.getContext('2d',{alpha:false});
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,w,h);
+  ctx.drawImage(source,0,0,w,h);
+  if(bmp&&bmp.close) bmp.close();
+  if(url) URL.revokeObjectURL(url);
+  var blob=await new Promise(function(res){ canvas.toBlob(res,'image/jpeg',0.95); });
+  canvas.width=0; canvas.height=0;
+  if(!blob) throw new Error('Image read panna mudiyala: '+file.name);
+  return await blob.arrayBuffer();
+}
+async function embedImage(pdfDoc,item){
+  var name=item.file.name.toLowerCase(), type=item.file.type;
+  var isJpg=type==='image/jpeg'||/\.jpe?g$/.test(name);
+  var isPng=type==='image/png'||/\.png$/.test(name);
+  if(isJpg&&(await exifOrientation(item.file))===1){
+    return await pdfDoc.embedJpg(await item.file.arrayBuffer());
+  }
+  if(isPng){
+    return await pdfDoc.embedPng(await item.file.arrayBuffer());
+  }
+  return await pdfDoc.embedJpg(await canvasJpegBytes(item.file));
+}
+
+function downloadUrl(url,name){
+  var a=document.createElement('a');
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+downloadBtn.addEventListener('click',function(){
+  if(pdfUrl) downloadUrl(pdfUrl,'JPG_to_PDF.pdf');
+});
+
+convertBtn.addEventListener('click',async function(){
+  if(busy||!items.length) return;
+  if(!window.PDFLib){
+    alert('PDF library load ஆகவில்லை. Internet இருக்கிறதா என்று பார்த்து Page-ஐ Refresh செய்யவும்.');
+    setStatus('PDF library load ஆகவில்லை.');
+    return;
+  }
+  setBusy(true);
+  invalidatePreview();
+  render();
+  try{
+    var PDFDocument=window.PDFLib.PDFDocument, rgb=window.PDFLib.rgb;
+    var pdfDoc=await PDFDocument.create();
+    var sizes={a4:[595.28,841.89],a5:[419.53,595.28],letter:[612,792]};
+    var margin=parseFloat(selMargin.value)||0;
+
+    for(var i=0;i<items.length;i++){
+      setStatus('PDF உருவாகிறது... Page '+(i+1)+' / '+items.length);
+      var img=await embedImage(pdfDoc,items[i]);
+
+      var pageW,pageH;
+      if(selSize.value==='original'){
+        pageW=img.width*72/150; pageH=img.height*72/150;
+        if(selOrient.value==='portrait'&&pageW>pageH){ var t1=pageW; pageW=pageH; pageH=t1; }
+        if(selOrient.value==='landscape'&&pageH>pageW){ var t2=pageW; pageW=pageH; pageH=t2; }
+        pageW+=margin*2; pageH+=margin*2;
+      }else{
+        var base=sizes[selSize.value]||sizes.a4;
+        pageW=base[0]; pageH=base[1];
+        var landscape=selOrient.value==='landscape'||(selOrient.value==='auto'&&img.width>img.height);
+        if(landscape){ var t3=pageW; pageW=pageH; pageH=t3; }
+      }
+
+      var availW=Math.max(10,pageW-margin*2), availH=Math.max(10,pageH-margin*2);
+      var scale=(selFit.value==='fill')
+        ? Math.max(availW/img.width,availH/img.height)
+        : Math.min(availW/img.width,availH/img.height);
+      var drawW=img.width*scale, drawH=img.height*scale;
+
+      var page=pdfDoc.addPage([pageW,pageH]);
+      page.drawRectangle({x:0,y:0,width:pageW,height:pageH,color:rgb(1,1,1)});
+      page.drawImage(img,{x:(pageW-drawW)/2,y:(pageH-drawH)/2,width:drawW,height:drawH});
+
+      barEl.style.width=((i+1)/items.length*100)+'%';
+      await new Promise(function(r){ setTimeout(r,0); });
+    }
+
+    var bytes=await pdfDoc.save();
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    pdfUrl=URL.createObjectURL(blob);
+    previewEl.src=pdfUrl;
+    previewWrap.style.display='';
+    setStatus('✅ PDF Ready! '+items.length+' Page(s) • '+fmtSize(blob.size)+' • Download ஆகிறது...');
+    downloadUrl(pdfUrl,'JPG_to_PDF.pdf');
+    previewWrap.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    console.error(err);
+    setStatus('PDF உருவாக்க முடியவில்லை: '+err.message);
+    alert('PDF உருவாக்குவதில் பிழை: '+err.message);
+  }finally{
+    setBusy(false);
+    render();
+  }
+});
+
+render();
+})();
+</script>
+
 </body>
 </html>
