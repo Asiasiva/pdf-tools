@@ -219,7 +219,7 @@ body{font-family:'Inter',sans-serif}[data-single-merge-doc="2"] .thumb{width:52p
 
 <header>
  <h2 id="p2jTitle">Ultra HD PDF to JPG</h2>
- <p id="p2jSub">800 DPI • JPG Quality 100% • High Resolution</p>
+ <p id="p2jSub">JPG Quality 100% • High Resolution</p>
 </header>
 
 <div class="container">
@@ -241,8 +241,16 @@ body{font-family:'Inter',sans-serif}[data-single-merge-doc="2"] .thumb{width:52p
  </div>
 
  <div class="settings">
-  
-  
+  <div class="setting"><strong>DPI (Quality)</strong>
+   <select id="dpiSelect">
+    <option value="800" selected>800 DPI - Ultra HD</option>
+    <option value="600">600 DPI</option>
+    <option value="400">400 DPI</option>
+    <option value="300">300 DPI - Print Quality</option>
+    <option value="200">200 DPI - சிறிய File</option>
+   </select>
+   <small style="color:#aabbd0;display:block;margin-top:6px;line-height:1.5">Mobile-ல் 800 DPI முடியாவிட்டால், தானாக குறைந்த DPI-ல் முயற்சி செய்யும்.</small>
+  </div>
  </div>
 
  <div class="info">
@@ -812,6 +820,7 @@ const dropArea=document.getElementById('dropArea');
 const convertBtn=document.getElementById('convertBtn');
 const zipBtn=document.getElementById('zipBtn');
 const pagesBox=document.getElementById('pages');
+const dpiSelect=document.getElementById('dpiSelect');
 
 let pdfDoc=null;
 let results=[];
@@ -879,39 +888,54 @@ async function loadPDF(file){
 
 convertBtn.addEventListener('click',convertAll);
 
-async function convertAll(){
- if(!pdfDoc || busy)return;
+/* 800 DPI A4 = sariyaaga 6614 x 9354 px (62 megapixel).
+   Mobile browser canvas limit adhai vida kammi, adhanaal
+   canvas.toBlob() null tharum. Adhukku dhaan indha fallback:
+   mudiyaadha DPI-la niruthama, adutha kammi DPI-la thirumba try pannum. */
+const DPI_LADDER=[800,600,500,400,300,250,200,150,100];
 
- busy=true;
- convertBtn.disabled=true;
- fileInput.disabled=true;
+function isMobileLike(){
+ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.maxTouchPoints>1 && /Macintosh/i.test(navigator.userAgent));
+}
+function canvasTooBig(width,height){
+ if(width>16384 || height>16384)return true;
+ const pixels=width*height;
+ /* Mobile / Safari canvas area limit: 16,777,216 px */
+ if(isMobileLike() && pixels>16777216)return true;
+ if(/Safari/i.test(navigator.userAgent) &&
+    !/Chrome|Chromium|Edg/i.test(navigator.userAgent) &&
+    pixels>16777216)return true;
+ return pixels>160000000;
+}
 
- results=[];
- pagesBox.innerHTML='';
- zipBtn.disabled=true;
+async function renderPageToJpg(page,pageNum,total,startDpi){
+ const ladder=DPI_LADDER.filter(d=>d<=startDpi);
+ let lastErr=null;
 
- const total=pdfDoc.numPages;
+ for(const dpi of ladder){
+  const viewport=page.getViewport({scale:dpi/72});
+  const width=Math.ceil(viewport.width);
+  const height=Math.ceil(viewport.height);
 
- try{
-  for(let pageNum=1;pageNum<=total;pageNum++){
+  if(canvasTooBig(width,height)){
+   lastErr=new Error(dpi+' DPI canvas too big for this browser');
+   continue;
+  }
 
+  if(dpi<startDpi){
    document.getElementById('status').textContent=
-    'Converting Page '+pageNum+' / '+total;
+    'Page '+pageNum+' / '+total+': '+startDpi+' DPI இந்த browser-ல் முடியவில்லை, '+
+    dpi+' DPI-ல் முயற்சி செய்கிறது...';
+  }
 
-   const page=await pdfDoc.getPage(pageNum);
-   const viewport=page.getViewport({scale:SCALE});
+  const canvas=document.createElement('canvas');
+  canvas.width=width;
+  canvas.height=height;
 
-   const width=Math.ceil(viewport.width);
-   const height=Math.ceil(viewport.height);
-
-   const canvas=document.createElement('canvas');
-
-   canvas.width=width;
-   canvas.height=height;
-
-   const ctx=canvas.getContext('2d',{
-    alpha:false
-   });
+  try{
+   const ctx=canvas.getContext('2d',{alpha:false});
+   if(!ctx)throw new Error('Canvas create panna mudiyala');
 
    ctx.fillStyle='#ffffff';
    ctx.fillRect(0,0,width,height);
@@ -923,57 +947,101 @@ async function convertAll(){
    }).promise;
 
    const blob=await new Promise(resolve=>{
-    canvas.toBlob(resolve,'image/jpeg',QUALITY);
+    try{canvas.toBlob(resolve,'image/jpeg',QUALITY);}
+    catch(e){resolve(null);}
    });
 
-   if(!blob)throw new Error('JPG conversion failed');
+   if(blob && blob.size>0){
+    return {blob:blob,width:width,height:height,dpi:dpi};
+   }
+   lastErr=new Error('JPG conversion failed at '+dpi+' DPI');
+  }catch(err){
+   lastErr=err;
+  }finally{
+   canvas.width=0;
+   canvas.height=0;
+  }
 
-   const url=URL.createObjectURL(blob);
+  await new Promise(resolve=>setTimeout(resolve,0));
+ }
+
+ throw new Error('JPG உருவாக்க முடியவில்லை. DPI-ஐ 300 அல்லது 200 ஆக குறைத்து முயற்சி செய்யவும்.'+
+  (lastErr?' ('+lastErr.message+')':''));
+}
+
+async function convertAll(){
+ if(!pdfDoc || busy)return;
+
+ busy=true;
+ convertBtn.disabled=true;
+ fileInput.disabled=true;
+ if(dpiSelect)dpiSelect.disabled=true;
+
+ results=[];
+ pagesBox.innerHTML='';
+ zipBtn.disabled=true;
+
+ const total=pdfDoc.numPages;
+ const selectedDpi=dpiSelect?parseInt(dpiSelect.value,10)||DPI:DPI;
+ let dpiCap=selectedDpi;
+ let minUsedDpi=selectedDpi;
+
+ try{
+  for(let pageNum=1;pageNum<=total;pageNum++){
+
+   document.getElementById('status').textContent=
+    'Converting Page '+pageNum+' / '+total+' ('+dpiCap+' DPI)';
+
+   const page=await pdfDoc.getPage(pageNum);
+   let rendered;
+   try{
+    rendered=await renderPageToJpg(page,pageNum,total,dpiCap);
+   }finally{
+    page.cleanup();
+   }
+
+   /* Oru page kammi DPI-la dhaan mudinjadhu na,
+      adutha page-galukkum adhe DPI-la irundhu start pannum.
+      Ovvoru page-um fail aagi retry panna time waste aagaadhu. */
+   dpiCap=Math.min(dpiCap,rendered.dpi);
+   minUsedDpi=Math.min(minUsedDpi,rendered.dpi);
 
    const item={
     page:pageNum,
-    blob:blob,
-    url:url,
-    width:width,
-    height:height
+    blob:rendered.blob,
+    url:URL.createObjectURL(rendered.blob),
+    width:rendered.width,
+    height:rendered.height,
+    dpi:rendered.dpi
    };
 
    results.push(item);
-
    createCard(item);
 
    document.getElementById('converted').textContent=results.length;
+   document.getElementById('bar').style.width=(pageNum/total*100)+'%';
 
-   document.getElementById('bar').style.width=
-    (pageNum/total*100)+'%';
-
-   canvas.width=0;
-   canvas.height=0;
-
-   page.cleanup();
-
-   // Browser UI-க்கு இடைவெளி கொடுக்கிறது.
    await new Promise(resolve=>setTimeout(resolve,0));
   }
 
   document.getElementById('status').textContent=
-   'Conversion Completed Successfully!';
+   minUsedDpi<selectedDpi
+    ? 'Conversion Completed! குறிப்பு: இந்த phone/browser limit-னால் '+minUsedDpi+
+      ' DPI-ல் உருவானது. Desktop-ல் '+selectedDpi+' DPI கிடைக்கும்.'
+    : 'Conversion Completed Successfully! ('+selectedDpi+' DPI)';
 
   zipBtn.disabled=false;
 
  }catch(err){
   console.error(err);
-  document.getElementById('status').textContent=
-   'Conversion stopped: '+err.message;
-
+  document.getElementById('status').textContent='Conversion stopped: '+err.message;
   alert('Conversion-ல் பிழை ஏற்பட்டது: '+err.message);
-
   if(results.length>0)zipBtn.disabled=false;
-
  }finally{
   busy=false;
   convertBtn.disabled=false;
   fileInput.disabled=false;
+  if(dpiSelect)dpiSelect.disabled=false;
  }
 }
 
@@ -992,7 +1060,7 @@ function createCard(item){
  size.style.color='#aabbd0';
  size.style.fontSize='12px';
  size.textContent=
-  item.width+' × '+item.height+' px | '+
+  item.width+' × '+item.height+' px'+(item.dpi?' | '+item.dpi+' DPI':'')+' | '+
   (item.blob.size/1024/1024).toFixed(2)+' MB';
 
  const btn=document.createElement('button');
@@ -1022,7 +1090,8 @@ zipBtn.addEventListener('click',async()=>{
 
  try{
   const zip=new JSZip();
-  const folder=zip.folder('PDF_JPG_800_DPI');
+  const zipDpi=Math.min.apply(null,results.map(r=>r.dpi||800));
+  const folder=zip.folder('PDF_JPG_'+zipDpi+'_DPI');
 
   for(const item of results){
    folder.file('Page_'+String(item.page).padStart(3,'0')+'.jpg',item.blob);
@@ -1036,7 +1105,7 @@ zipBtn.addEventListener('click',async()=>{
     'ZIP Creating: '+Math.round(metadata.percent)+'%';
   });
 
-  download(zipBlob,'PDF_800DPI_JPG.zip');
+  download(zipBlob,'PDF_'+zipDpi+'DPI_JPG.zip');
 
   document.getElementById('status').textContent='ZIP Download Ready!';
 
@@ -2497,7 +2566,7 @@ function setMode(mode){
   modeP2jBtn.setAttribute('aria-pressed',String(!isJ2p));
   modeJ2pBtn.setAttribute('aria-pressed',String(isJ2p));
   if(titleEl) titleEl.textContent=isJ2p?'JPG to PDF':'Ultra HD PDF to JPG';
-  if(subEl) subEl.textContent=isJ2p?'ஒரு JPG = ஒரு Page • Original Quality':'800 DPI • JPG Quality 100% • High Resolution';
+  if(subEl) subEl.textContent=isJ2p?'ஒரு JPG = ஒரு Page • Original Quality':'JPG Quality 100% • High Resolution';
   try{ localStorage.setItem('dsm-pdf-jpg-mode',mode); }catch(e){}
 }
 modeP2jBtn.addEventListener('click',function(){ setMode('p2j'); });
